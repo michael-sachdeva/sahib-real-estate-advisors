@@ -126,7 +126,15 @@
 
   <!-- ============ QUICK FILTER BAR ============ -->
   <div class="max-w-6xl mx-auto px-4 -mt-16 md:-mt-14 relative z-10">
-    <form id="filter-bar" class="bg-white text-ink rounded-2xl shadow-xl border border-slate-200 p-4 grid grid-cols-1 md:grid-cols-4 gap-3" aria-label="Property filters">
+    <form id="filter-bar" class="bg-white text-ink rounded-2xl shadow-xl border border-slate-200 p-4 grid grid-cols-1 md:grid-cols-5 gap-3" aria-label="Property filters">
+      <label class="flex flex-col gap-1 text-xs font-semibold text-slate-500">
+        Purpose
+        <select id="f-purpose" class="filter-input">
+          <option value="all">Buy, Rent &amp; Lease</option>
+          <option value="sale">For Sale</option>
+          <option value="rent">For Rent &amp; Lease</option>
+        </select>
+      </label>
       <label class="flex flex-col gap-1 text-xs font-semibold text-slate-500">
         Location
         <select id="f-location" class="filter-input">
@@ -278,6 +286,10 @@
       <h2 class="text-2xl sm:text-3xl font-bold">Frequently asked questions</h2>
       <div class="mt-8 space-y-3">
         <details class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+          <summary class="flex justify-between items-center cursor-pointer font-semibold">Do you handle rentals and leases?<span class="faq-icon text-amber-700 text-2xl leading-none transition">+</span></summary>
+          <p class="text-sm text-slate-600 mt-3">Yes. We list flats, shops and office space for rent and lease in Ludhiana and Chandigarh Tricity, and help with tenant screening, rent agreements and handover.</p>
+        </details>
+        <details class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
           <summary class="flex justify-between items-center cursor-pointer font-semibold">How can I check a project's RERA registration?<span class="faq-icon text-amber-700 text-2xl leading-none transition">+</span></summary>
           <p class="text-sm text-slate-600 mt-3">Every project we list shows its RERA number. Verify it on the Punjab or Chandigarh RERA portal before you book or pay.</p>
         </details>
@@ -332,6 +344,7 @@
             <option>Invest</option>
             <option>Commercial</option>
             <option>Rent</option>
+            <option>Lease</option>
           </select>
         </label>
       </div>
@@ -442,7 +455,25 @@
       rera: 'PENDING', img: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=75' },
     { id: 'chd-3', title: 'Premium Apartments & Penthouses', city: 'Chandigarh Tricity', type: 'Residential',
       place: 'Mohali / Chandigarh Border', price: 160, priceLabel: '\u20B91.60 Cr onwards', size: '1,450 \u2013 2,600 sq. ft.',
-      rera: 'PENDING', img: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=75' }
+      rera: 'PENDING', img: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=75' },
+    { id: 'rent-1', title: '2 & 3 BHK Flats for Rent', city: 'Ludhiana', type: 'Residential', purpose: 'rent', deal: 'Rent',
+      place: 'Model Town / Pakhowal Road', price: 0, priceLabel: '\u20B922,000 / month', size: '1,200 \u2013 1,600 sq. ft.',
+      rera: 'N/A (rental)', img: 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=75' },
+    { id: 'rent-2', title: 'Ground Floor Shop for Lease', city: 'Ludhiana', type: 'Commercial', purpose: 'rent', deal: 'Lease',
+      place: 'Ferozepur Road, Ludhiana', price: 0, priceLabel: '\u20B985,000 / month', size: '400 \u2013 900 sq. ft.',
+      rera: 'N/A (rental)', img: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=75' },
+    { id: 'rent-3', title: 'Furnished 2 BHK for Rent', city: 'Chandigarh Tricity', type: 'Residential', purpose: 'rent', deal: 'Rent',
+      place: 'Sector 70, Mohali', price: 0, priceLabel: '\u20B935,000 / month', size: '1,100 \u2013 1,350 sq. ft.',
+      rera: 'N/A (rental)', img: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=75' },
+    { id: 'rent-4', title: 'Office Space for Rent', city: 'Chandigarh Tricity', type: 'Commercial', purpose: 'rent', deal: 'Rent',
+      place: 'Zirakpur / Airport Road', price: 0, priceLabel: '\u20B960,000 / month', size: '800 \u2013 1,500 sq. ft.',
+      rera: 'N/A (rental)', img: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=75' },
+    { id: 'rent-5', title: '3 BHK Independent House for Lease', city: 'Ludhiana', type: 'Residential', purpose: 'rent', deal: 'Lease',
+      place: 'Civil Lines, Ludhiana', price: 0, priceLabel: '\u20B940,000 / month', size: '1,800 \u2013 2,200 sq. ft.',
+      rera: 'N/A (rental)', img: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=75' },
+    { id: 'rent-6', title: 'Showroom for Lease', city: 'Chandigarh Tricity', type: 'Commercial', purpose: 'rent', deal: 'Lease',
+      place: 'New Chandigarh (Mullanpur)', price: 0, priceLabel: '\u20B995,000 / month', size: '600 \u2013 1,000 sq. ft.',
+      rera: 'N/A (rental)', img: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=75' }
   ];
 
   // ---------- Mobile menu ----------
@@ -465,6 +496,7 @@
   });
 
   // ---------- Filters ----------
+  const fPurpose = document.getElementById('f-purpose');
   const fLocation = document.getElementById('f-location');
   const fType = document.getElementById('f-type');
   const fBudget = document.getElementById('f-budget');
@@ -487,7 +519,7 @@
              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
              onerror="this.style.display='none'">
         <span class="absolute top-3 left-3 bg-ink/90 text-white text-xs font-semibold px-2.5 py-1 rounded-full">${p.city}</span>
-        <span class="absolute top-3 right-3 bg-white text-ink text-[11px] font-semibold px-2 py-1 rounded-full">${p.type}</span>
+        <span class="absolute top-3 right-3 bg-white text-ink text-[11px] font-semibold px-2 py-1 rounded-full">${p.purpose === 'rent' ? p.deal : 'For Sale'}</span>
       </div>
       <div class="p-5 flex flex-col flex-1">
         <h3 class="font-semibold text-lg leading-snug">${p.title}</h3>
@@ -516,11 +548,12 @@
   }
 
   function applyFilters() {
-    const loc = fLocation.value, type = fType.value, budget = fBudget.value;
+    const purpose = fPurpose.value, loc = fLocation.value, type = fType.value, budget = fBudget.value;
     const list = PROPERTIES.filter(p =>
+      (purpose === 'all' || (p.purpose || 'sale') === purpose) &&
       (loc === 'all' || p.city === loc) &&
       (type === 'all' || p.type === type) &&
-      budgetOK(p.price, budget)
+      (p.purpose === 'rent' || budgetOK(p.price, budget))
     );
     grid.innerHTML = list.map(cardHTML).join('');
     countEl.textContent = `${list.length} ${list.length === 1 ? 'listing' : 'listings'} found`;
@@ -528,7 +561,7 @@
   }
 
   function resetFilters() {
-    fLocation.value = 'all'; fType.value = 'all'; fBudget.value = 'any';
+    fPurpose.value = 'all'; fLocation.value = 'all'; fType.value = 'all'; fBudget.value = 'any';
     applyFilters();
   }
 
@@ -537,7 +570,7 @@
     applyFilters();
     document.getElementById('properties').scrollIntoView({ behavior: 'smooth' });
   });
-  [fLocation, fType, fBudget].forEach(el => el.addEventListener('change', applyFilters));
+  [fPurpose, fLocation, fType, fBudget].forEach(el => el.addEventListener('change', applyFilters));
   document.getElementById('reset-filters').addEventListener('click', resetFilters);
   document.getElementById('empty-reset').addEventListener('click', resetFilters);
 
