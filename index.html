@@ -456,22 +456,22 @@
     { id: 'chd-3', title: 'Premium Apartments & Penthouses', city: 'Chandigarh Tricity', type: 'Residential',
       place: 'Mohali / Chandigarh Border', price: 160, priceLabel: '\u20B91.60 Cr onwards', size: '1,450 \u2013 2,600 sq. ft.',
       rera: 'PENDING', img: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=75' },
-    { id: 'rent-1', title: '2 & 3 BHK Flats for Rent', city: 'Ludhiana', type: 'Residential', purpose: 'rent', deal: 'Rent',
+    { id: 'rent-1', title: '2 & 3 BHK Flats for Rent', city: 'Ludhiana', type: 'Residential', purpose: 'rent', rent: 22000, deal: 'Rent',
       place: 'Model Town / Pakhowal Road', price: 0, priceLabel: '\u20B922,000 / month', size: '1,200 \u2013 1,600 sq. ft.',
       rera: 'N/A (rental)', img: 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=75' },
-    { id: 'rent-2', title: 'Ground Floor Shop for Lease', city: 'Ludhiana', type: 'Commercial', purpose: 'rent', deal: 'Lease',
+    { id: 'rent-2', title: 'Ground Floor Shop for Lease', city: 'Ludhiana', type: 'Commercial', purpose: 'rent', rent: 85000, deal: 'Lease',
       place: 'Ferozepur Road, Ludhiana', price: 0, priceLabel: '\u20B985,000 / month', size: '400 \u2013 900 sq. ft.',
       rera: 'N/A (rental)', img: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=75' },
-    { id: 'rent-3', title: 'Furnished 2 BHK for Rent', city: 'Chandigarh Tricity', type: 'Residential', purpose: 'rent', deal: 'Rent',
+    { id: 'rent-3', title: 'Furnished 2 BHK for Rent', city: 'Chandigarh Tricity', type: 'Residential', purpose: 'rent', rent: 35000, deal: 'Rent',
       place: 'Sector 70, Mohali', price: 0, priceLabel: '\u20B935,000 / month', size: '1,100 \u2013 1,350 sq. ft.',
       rera: 'N/A (rental)', img: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=75' },
-    { id: 'rent-4', title: 'Office Space for Rent', city: 'Chandigarh Tricity', type: 'Commercial', purpose: 'rent', deal: 'Rent',
+    { id: 'rent-4', title: 'Office Space for Rent', city: 'Chandigarh Tricity', type: 'Commercial', purpose: 'rent', rent: 60000, deal: 'Rent',
       place: 'Zirakpur / Airport Road', price: 0, priceLabel: '\u20B960,000 / month', size: '800 \u2013 1,500 sq. ft.',
       rera: 'N/A (rental)', img: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=75' },
-    { id: 'rent-5', title: '3 BHK Independent House for Lease', city: 'Ludhiana', type: 'Residential', purpose: 'rent', deal: 'Lease',
+    { id: 'rent-5', title: '3 BHK Independent House for Lease', city: 'Ludhiana', type: 'Residential', purpose: 'rent', rent: 40000, deal: 'Lease',
       place: 'Civil Lines, Ludhiana', price: 0, priceLabel: '\u20B940,000 / month', size: '1,800 \u2013 2,200 sq. ft.',
       rera: 'N/A (rental)', img: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=75' },
-    { id: 'rent-6', title: 'Showroom for Lease', city: 'Chandigarh Tricity', type: 'Commercial', purpose: 'rent', deal: 'Lease',
+    { id: 'rent-6', title: 'Showroom for Lease', city: 'Chandigarh Tricity', type: 'Commercial', purpose: 'rent', rent: 95000, deal: 'Lease',
       place: 'New Chandigarh (Mullanpur)', price: 0, priceLabel: '\u20B995,000 / month', size: '600 \u2013 1,000 sq. ft.',
       rera: 'N/A (rental)', img: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=75' }
   ];
@@ -504,11 +504,25 @@
   const countEl = document.getElementById('result-count');
   const emptyEl = document.getElementById('empty-state');
 
-  const budgetOK = (price, b) =>
-    b === 'any' ||
-    (b === 'under100' && price < 100) ||
-    (b === '100-150' && price >= 100 && price <= 150) ||
-    (b === 'over150' && price > 150);
+  const SALE_BUDGETS = [['any','Any Budget'],['under100','Under \u20B91 Cr'],['100-150','\u20B91 Cr \u2013 \u20B91.5 Cr'],['over150','Above \u20B91.5 Cr']];
+  const RENT_BUDGETS = [['any','Any Rent'],['rent-under25','Under \u20B925,000 / month'],['rent-25-50','\u20B925,000 \u2013 \u20B950,000 / month'],['rent-over50','Above \u20B950,000 / month']];
+
+  const budgetOK = (p, b) => {
+    if (b === 'any') return true;
+    if (p.purpose === 'rent') {
+      return (b === 'rent-under25' && p.rent < 25000) ||
+             (b === 'rent-25-50' && p.rent >= 25000 && p.rent <= 50000) ||
+             (b === 'rent-over50' && p.rent > 50000);
+    }
+    return (b === 'under100' && p.price < 100) ||
+           (b === '100-150' && p.price >= 100 && p.price <= 150) ||
+           (b === 'over150' && p.price > 150);
+  };
+
+  function setBudgetOptions(isRent) {
+    const opts = isRent ? RENT_BUDGETS : SALE_BUDGETS;
+    fBudget.innerHTML = opts.map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
+  }
 
   function cardHTML(p) {
     const brochureMsg = `Hi, please share the brochure for "${p.title}" at ${p.place} (${p.city}).`;
@@ -553,7 +567,7 @@
       (purpose === 'all' || (p.purpose || 'sale') === purpose) &&
       (loc === 'all' || p.city === loc) &&
       (type === 'all' || p.type === type) &&
-      (p.purpose === 'rent' || budgetOK(p.price, budget))
+      budgetOK(p, budget)
     );
     grid.innerHTML = list.map(cardHTML).join('');
     countEl.textContent = `${list.length} ${list.length === 1 ? 'listing' : 'listings'} found`;
@@ -561,7 +575,7 @@
   }
 
   function resetFilters() {
-    fPurpose.value = 'all'; fLocation.value = 'all'; fType.value = 'all'; fBudget.value = 'any';
+    fPurpose.value = 'all'; setBudgetOptions(false); fLocation.value = 'all'; fType.value = 'all'; fBudget.value = 'any';
     applyFilters();
   }
 
@@ -570,7 +584,8 @@
     applyFilters();
     document.getElementById('properties').scrollIntoView({ behavior: 'smooth' });
   });
-  [fPurpose, fLocation, fType, fBudget].forEach(el => el.addEventListener('change', applyFilters));
+  fPurpose.addEventListener('change', () => { setBudgetOptions(fPurpose.value === 'rent'); applyFilters(); });
+  [fLocation, fType, fBudget].forEach(el => el.addEventListener('change', applyFilters));
   document.getElementById('reset-filters').addEventListener('click', resetFilters);
   document.getElementById('empty-reset').addEventListener('click', resetFilters);
 
@@ -715,6 +730,7 @@
 
   // ---------- Init ----------
   document.getElementById('year').textContent = new Date().getFullYear();
+  setBudgetOptions(false);
   applyFilters();
   updateEMI();
 </script>
