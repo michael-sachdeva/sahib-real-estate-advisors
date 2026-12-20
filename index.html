@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sahib Real Estate Advisors | Trusted Property Advisory in Ludhiana &amp; Chandigarh</title>
+  <meta name="description" content="RERA-registered residential, commercial and plot listings in Ludhiana and Chandigarh Tricity. Site visits, home-loan help and registry support from Sahib Real Estate Advisors.">
+  <meta property="og:title" content="Sahib Real Estate Advisors">
+  <meta property="og:description" content="Verified residential, commercial and plot listings in Ludhiana and Chandigarh Tricity.">
+  <meta property="og:type" content="website">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "RealEstateAgent",
+    "name": "Sahib Real Estate Advisors",
+    "telephone": "+91XXXXXXXXXX",
+    "address": { "@type": "PostalAddress", "streetAddress": "[YOUR OFFICE ADDRESS]", "addressLocality": "Ludhiana", "addressRegion": "Punjab", "addressCountry": "IN" },
+    "areaServed": ["Ludhiana", "Chandigarh", "Mohali", "Zirakpur", "New Chandigarh"]
+  }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { ink: '#0F172A', gold: '#D97706' },
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; }
+    section[id], footer[id] { scroll-margin-top: 72px; }
+    .filter-input, .form-input {
+      width: 100%; margin-top: 0.25rem; border: 1px solid #cbd5e1; border-radius: 0.5rem;
+      padding: 0.625rem 0.75rem; font-size: 0.875rem; font-weight: 400; color: #0F172A; background: #fff;
+    }
+    .filter-input:focus, .form-input:focus { outline: none; box-shadow: 0 0 0 2px #D97706; border-color: #D97706; }
+    .mobile-link:hover { color: #D97706; }
+    details summary { list-style: none; }
+    details summary::-webkit-details-marker { display: none; }
+    details[open] .faq-icon { transform: rotate(45deg); }
+  </style>
+</head>
+<body class="bg-white text-ink font-sans antialiased pb-20 md:pb-0">
+
+<!-- ============ CONFIG (replace placeholders) ============ -->
+<script>
+  const BRAND = 'Sahib Real Estate Advisors';
+  const WA_NUMBER = '91XXXXXXXXXX';           // country code + 10-digit number, no +, no spaces
+  const TEL_NUMBER = '+91XXXXXXXXXX';
+  const WEB3FORMS_KEY = 'YOUR_WEB3FORMS_ACCESS_KEY';
+  const WA_GREETING = 'Hi, I am interested in property options in Ludhiana / Chandigarh';
+</script>
+
+<!-- ============ HEADER ============ -->
+<header class="sticky top-0 z-50 bg-ink text-white shadow-lg">
+  <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+    <a href="#top" class="flex items-center gap-2 min-w-0">
+      <span class="w-9 h-9 rounded-lg bg-gold grid place-items-center shrink-0" aria-hidden="true">
+        <svg viewBox="0 0 24 24" class="w-5 h-5 text-ink" fill="currentColor"><path d="M12 3 2 11.5h2.5V21h6v-6h3v6h6v-9.5H22z"/></svg>
+      </span>
+      <span class="font-bold truncate leading-tight">Sahib Real Estate<span class="hidden sm:inline"> Advisors</span></span>
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-300">
+      <a href="#properties" class="hover:text-gold transition">Properties</a>
+      <a href="#locations" class="hover:text-gold transition">Locations</a>
+      <a href="#tools" class="hover:text-gold transition">Home Loan</a>
+      <a href="#services" class="hover:text-gold transition">Services</a>
+      <a href="#faq" class="hover:text-gold transition">FAQ</a>
+      <a href="#contact" class="hover:text-gold transition">Contact</a>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <!-- RERA badge (desktop) -->
+      <div class="hidden xl:flex flex-col text-[11px] leading-tight border border-gold/60 rounded-md px-2.5 py-1">
+        <span class="text-gold font-semibold">RERA Registered</span>
+        <span>PB: [PENDING / PBRERA-XXXXX]</span>
+        <span>CHD: [PENDING / CHD-RERA-XXXXX]</span>
+      </div>
+      <a href="#" data-wa-general class="hidden sm:inline-flex items-center gap-2 bg-[#15803D] hover:brightness-110 text-white text-sm font-semibold px-4 py-2 rounded-lg transition">WhatsApp Us</a>
+      <button id="menu-btn" class="lg:hidden p-2 rounded-lg hover:bg-white/10" aria-label="Open menu" aria-expanded="false">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="hidden lg:hidden border-t border-white/10 bg-ink">
+    <nav class="px-4 py-3 flex flex-col text-sm font-medium">
+      <a href="#properties" class="py-3 border-b border-white/10 mobile-link">Properties</a>
+      <a href="#locations" class="py-3 border-b border-white/10 mobile-link">Locations</a>
+      <a href="#tools" class="py-3 border-b border-white/10 mobile-link">Home Loan Calculator</a>
+      <a href="#services" class="py-3 border-b border-white/10 mobile-link">Services</a>
+      <a href="#faq" class="py-3 border-b border-white/10 mobile-link">FAQ</a>
+      <a href="#contact" class="py-3 border-b border-white/10 mobile-link">Contact</a>
+      <div class="mt-3 text-[12px] text-slate-300 leading-relaxed">
+        <span class="text-gold font-semibold">RERA Registered</span><br>
+        PB: [PENDING / PBRERA-XXXXX] &middot; CHD: [PENDING / CHD-RERA-XXXXX]
+      </div>
+      <a href="#" data-wa-general class="mt-4 bg-[#15803D] text-white text-center font-semibold py-3 rounded-lg">WhatsApp Us</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="relative bg-ink text-white overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-ink via-slate-900 to-slate-800"></div>
+    <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-gold/20 blur-3xl" aria-hidden="true"></div>
+    <div class="relative max-w-7xl mx-auto px-4 pt-14 pb-28 md:pt-24 md:pb-32">
+      <p class="inline-block text-gold text-xs font-semibold uppercase tracking-widest border border-gold/40 rounded-full px-3 py-1 mb-5">Ludhiana &middot; Chandigarh Tricity</p>
+      <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight max-w-3xl">Trusted Real Estate Advisory in Ludhiana &amp; Chandigarh</h1>
+      <p class="mt-4 text-slate-300 text-base sm:text-lg max-w-2xl">Verified Residential Plots, Luxury Floors, Commercial Spaces &amp; RERA-Registered Projects.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#properties" class="bg-gold hover:brightness-110 text-ink font-semibold px-5 py-3 rounded-lg transition">Explore Properties</a>
+        <a href="#contact" class="border border-white/30 hover:bg-white/10 font-semibold px-5 py-3 rounded-lg transition">Book a Site Visit</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ QUICK FILTER BAR ============ -->
+  <div class="max-w-6xl mx-auto px-4 -mt-16 md:-mt-14 relative z-10">
+    <form id="filter-bar" class="bg-white text-ink rounded-2xl shadow-xl border border-slate-200 p-4 grid grid-cols-1 md:grid-cols-4 gap-3" aria-label="Property filters">
+      <label class="flex flex-col gap-1 text-xs font-semibold text-slate-500">
+        Location
+        <select id="f-location" class="filter-input">
+          <option value="all">All Locations</option>
+          <option value="Ludhiana">Ludhiana</option>
+          <option value="Chandigarh Tricity">Chandigarh Tricity</option>
+        </select>
+      </label>
+      <label class="flex flex-col gap-1 text-xs font-semibold text-slate-500">
+        Property Type
+        <select id="f-type" class="filter-input">
+          <option value="all">All Types</option>
+          <option value="Residential">Residential</option>
+          <option value="Commercial">Commercial</option>
+          <option value="Plots">Plots</option>
+        </select>
+      </label>
+      <label class="flex flex-col gap-1 text-xs font-semibold text-slate-500">
+        Budget Range
+        <select id="f-budget" class="filter-input">
+          <option value="any">Any Budget</option>
+          <option value="under100">Under &#8377;1 Cr</option>
+          <option value="100-150">&#8377;1 Cr &ndash; &#8377;1.5 Cr</option>
+          <option value="over150">Above &#8377;1.5 Cr</option>
+        </select>
+      </label>
+      <div class="flex gap-2 items-end">
+        <button type="button" id="reset-filters" class="px-4 py-2.5 rounded-lg border border-slate-300 text-sm font-semibold hover:bg-slate-50">Reset</button>
+        <button type="submit" class="flex-1 bg-ink text-white py-2.5 rounded-lg text-sm font-semibold hover:bg-slate-800">Search</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- ============ TRUST STRIP ============ -->
+  <div class="max-w-6xl mx-auto px-4 pt-10">
+    <ul class="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
+      <li class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-4 py-3"><span class="text-amber-700 font-bold">&#10003;</span>RERA-registered projects</li>
+      <li class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-4 py-3"><span class="text-amber-700 font-bold">&#10003;</span>Zero brokerage on select launches</li>
+      <li class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-4 py-3"><span class="text-amber-700 font-bold">&#10003;</span>Title checks before site visits</li>
+      <li class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-4 py-3"><span class="text-amber-700 font-bold">&#10003;</span>Home loan &amp; registry help</li>
+    </ul>
+  </div>
+
+  <!-- ============ LOCATIONS ============ -->
+  <section id="locations" class="max-w-6xl mx-auto px-4 pt-16">
+    <h2 class="text-2xl sm:text-3xl font-bold">Where we work</h2>
+    <p class="text-slate-600 mt-2">Local advisors who know the micro-markets, builders and registry offices on the ground.</p>
+    <div class="mt-8 grid md:grid-cols-2 gap-6">
+      <div class="border border-slate-200 rounded-2xl p-6 bg-white shadow-sm">
+        <h3 class="text-xl font-semibold">Ludhiana</h3>
+        <p class="text-sm text-slate-600 mt-2">South City, Canal Road, Dugri, Pakhowal Road and the Smart City Corridor.</p>
+        <button data-loc="Ludhiana" class="loc-btn mt-5 text-sm font-semibold text-amber-700 hover:underline">View Ludhiana listings &rarr;</button>
+      </div>
+      <div class="border border-slate-200 rounded-2xl p-6 bg-white shadow-sm">
+        <h3 class="text-xl font-semibold">Chandigarh Tricity</h3>
+        <p class="text-sm text-slate-600 mt-2">New Chandigarh (Mullanpur), Zirakpur, Airport Road, Mohali and the Chandigarh border.</p>
+        <button data-loc="Chandigarh Tricity" class="loc-btn mt-5 text-sm font-semibold text-amber-700 hover:underline">View Tricity listings &rarr;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURED PROPERTIES ============ -->
+  <section id="properties" class="max-w-7xl mx-auto px-4 py-16">
+    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-8">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-bold">Featured Properties</h2>
+        <p class="text-slate-600 mt-1">Sample listings for illustration. Prices and sizes are indicative.</p>
+      </div>
+      <p id="result-count" class="text-sm font-semibold text-slate-500"></p>
+    </div>
+    <div id="property-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    <div id="empty-state" class="hidden text-center border border-dashed border-slate-300 rounded-2xl p-10">
+      <p class="text-slate-600">No listings match these filters yet.</p>
+      <button id="empty-reset" class="mt-3 text-sm font-semibold text-gold hover:underline">Clear filters</button>
+    </div>
+  </section>
+
+  <!-- ============ HOME LOAN / EMI CALCULATOR ============ -->
+  <section id="tools" class="bg-slate-50 py-16">
+    <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-10 items-start">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-bold">Plan your home loan</h2>
+        <p class="text-slate-600 mt-3">Adjust the numbers to estimate your monthly EMI before you visit a property. Our team can help with bank paperwork once you're ready.</p>
+        <p class="text-xs text-slate-500 mt-4">This is an estimate only. Actual rates and eligibility are decided by the lending bank.</p>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-2xl shadow-sm p-6 space-y-5">
+        <label class="block text-sm font-semibold">Property price: <span id="out-price" class="text-amber-700"></span>
+          <input id="emi-price" type="range" min="20" max="500" step="5" value="100" class="w-full accent-amber-600">
+        </label>
+        <label class="block text-sm font-semibold">Down payment: <span id="out-down" class="text-amber-700"></span>
+          <input id="emi-down" type="range" min="10" max="60" step="5" value="20" class="w-full accent-amber-600">
+        </label>
+        <label class="block text-sm font-semibold">Interest rate: <span id="out-rate" class="text-amber-700"></span>
+          <input id="emi-rate" type="range" min="6" max="14" step="0.1" value="8.5" class="w-full accent-amber-600">
+        </label>
+        <label class="block text-sm font-semibold">Tenure: <span id="out-tenure" class="text-amber-700"></span>
+          <input id="emi-tenure" type="range" min="5" max="30" step="1" value="20" class="w-full accent-amber-600">
+        </label>
+        <div class="rounded-xl bg-ink text-white p-5 grid grid-cols-2 gap-4">
+          <div>
+            <p class="text-xs uppercase tracking-wide text-slate-400">Monthly EMI</p>
+            <p id="emi-result" class="text-xl font-bold text-gold"></p>
+          </div>
+          <div>
+            <p class="text-xs uppercase tracking-wide text-slate-400">Loan amount</p>
+            <p id="loan-result" class="text-xl font-bold"></p>
+          </div>
+        </div>
+        <a href="#contact" class="block text-center bg-gold hover:brightness-110 text-ink font-semibold py-3 rounded-lg transition">Get help with my home loan</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS + SERVICES ============ -->
+  <section id="services" class="py-16">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-2xl sm:text-3xl font-bold">Why work with us</h2>
+      <p class="text-slate-600 mt-2 max-w-2xl">One advisor from first site visit to registry day.</p>
+      <div class="mt-10 grid md:grid-cols-3 gap-6">
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+          <div class="w-11 h-11 rounded-lg bg-gold/10 text-amber-700 grid place-items-center font-bold mb-4">01</div>
+          <h3 class="text-lg font-semibold">Primary Builder Deals</h3>
+          <p class="text-sm text-slate-600 mt-2">Direct access to new launches, with <span class="font-semibold text-ink">zero brokerage on select launches</span>.</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+          <div class="w-11 h-11 rounded-lg bg-gold/10 text-amber-700 grid place-items-center font-bold mb-4">02</div>
+          <h3 class="text-lg font-semibold">Verified Resale &amp; Leasing</h3>
+          <p class="text-sm text-slate-600 mt-2">Title and ownership checks before you visit, plus tenant and lease support for owners and buyers.</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+          <div class="w-11 h-11 rounded-lg bg-gold/10 text-amber-700 grid place-items-center font-bold mb-4">03</div>
+          <h3 class="text-lg font-semibold">End-to-End Registry &amp; Home Loan Assistance</h3>
+          <p class="text-sm text-slate-600 mt-2">Help with documentation, registry appointments and bank loan paperwork.</p>
+        </div>
+      </div>
+
+      <h3 class="text-xl font-bold mt-16">How it works</h3>
+      <ol class="mt-6 grid md:grid-cols-3 gap-6 text-sm">
+        <li class="border-l-4 border-gold pl-4"><p class="font-semibold text-base">Tell us what you need</p><p class="text-slate-600 mt-1">Share your city, budget and goal: buy, invest, commercial or rent.</p></li>
+        <li class="border-l-4 border-gold pl-4"><p class="font-semibold text-base">Shortlist and visit</p><p class="text-slate-600 mt-1">We check the project, title and approvals, then arrange a guided site visit.</p></li>
+        <li class="border-l-4 border-gold pl-4"><p class="font-semibold text-base">Book, register and hand over</p><p class="text-slate-600 mt-1">We support booking, loan paperwork and registry through to possession.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section id="faq" class="bg-slate-50 py-16">
+    <div class="max-w-3xl mx-auto px-4">
+      <h2 class="text-2xl sm:text-3xl font-bold">Frequently asked questions</h2>
+      <div class="mt-8 space-y-3">
+        <details class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+          <summary class="flex justify-between items-center cursor-pointer font-semibold">How can I check a project's RERA registration?<span class="faq-icon text-amber-700 text-2xl leading-none transition">+</span></summary>
+          <p class="text-sm text-slate-600 mt-3">Every project we list shows its RERA number. Verify it on the Punjab or Chandigarh RERA portal before you book or pay.</p>
+        </details>
+        <details class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+          <summary class="flex justify-between items-center cursor-pointer font-semibold">Do you charge brokerage?<span class="faq-icon text-amber-700 text-2xl leading-none transition">+</span></summary>
+          <p class="text-sm text-slate-600 mt-3">Select primary launches carry zero brokerage. For resale and leasing, we confirm the fee in writing before any work starts.</p>
+        </details>
+        <details class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+          <summary class="flex justify-between items-center cursor-pointer font-semibold">How do I book a site visit?<span class="faq-icon text-amber-700 text-2xl leading-none transition">+</span></summary>
+          <p class="text-sm text-slate-600 mt-3">Click "Book Site Visit" on any listing, or send us your details in the form below. We will confirm a time on WhatsApp or by phone.</p>
+        </details>
+        <details class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+          <summary class="flex justify-between items-center cursor-pointer font-semibold">Can you help with a home loan?<span class="faq-icon text-amber-700 text-2xl leading-none transition">+</span></summary>
+          <p class="text-sm text-slate-600 mt-3">Yes. We help you compare bank options, prepare documents and track the loan through sanction and disbursal. The final decision rests with the bank.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SITE VISIT & CALLBACK FORM ============ -->
+  <section id="contact" class="max-w-6xl mx-auto px-4 py-16 grid md:grid-cols-2 gap-10">
+    <div>
+      <h2 class="text-2xl sm:text-3xl font-bold">Book a site visit or request a callback</h2>
+      <p class="text-slate-600 mt-3">Share your details and an advisor will get back to you. Prefer chat? Send your details straight to WhatsApp.</p>
+      <ul class="mt-6 space-y-3 text-sm">
+        <li class="flex gap-3"><span class="font-semibold w-20 shrink-0">Phone</span><a href="tel:+91XXXXXXXXXX" class="hover:text-gold">+91 [YOUR 10-DIGIT NUMBER]</a></li>
+        <li class="flex gap-3"><span class="font-semibold w-20 shrink-0">Office</span><span class="text-slate-600">[YOUR OFFICE ADDRESS, LUDHIANA]</span></li>
+      </ul>
+    </div>
+
+    <form id="lead-form" class="bg-white border border-slate-200 rounded-2xl shadow-sm p-6 space-y-4" novalidate>
+      <label class="block text-sm font-semibold">Full Name <span class="text-red-600">*</span>
+        <input name="name" type="text" autocomplete="name" required class="form-input" placeholder="Your name">
+      </label>
+      <label class="block text-sm font-semibold">Phone / WhatsApp Number <span class="text-red-600">*</span>
+        <div class="flex mt-1">
+          <span class="inline-flex items-center px-3 rounded-l-lg border border-r-0 border-slate-300 bg-slate-50 text-sm">+91</span>
+          <input name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" required maxlength="14" class="form-input !mt-0 rounded-l-none" placeholder="10-digit mobile">
+        </div>
+      </label>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <label class="block text-sm font-semibold">Preferred City
+          <select name="city" class="form-input">
+            <option>Ludhiana</option>
+            <option>Chandigarh</option>
+            <option>Both</option>
+          </select>
+        </label>
+        <label class="block text-sm font-semibold">Looking For
+          <select name="looking_for" class="form-input">
+            <option>Buy</option>
+            <option>Invest</option>
+            <option>Commercial</option>
+            <option>Rent</option>
+          </select>
+        </label>
+      </div>
+      <label class="block text-sm font-semibold">Budget
+        <select name="budget" class="form-input">
+          <option>Under &#8377;1 Cr</option>
+          <option>&#8377;1 Cr &ndash; &#8377;1.5 Cr</option>
+          <option>Above &#8377;1.5 Cr</option>
+          <option>Not sure yet</option>
+        </select>
+      </label>
+      <label class="block text-sm font-semibold">Property of Interest
+        <select name="property" id="f-property" class="form-input">
+          <option value="">General enquiry</option>
+        </select>
+      </label>
+
+      <div class="grid sm:grid-cols-2 gap-3 pt-2">
+        <button type="submit" id="submit-btn" class="bg-ink hover:bg-slate-800 text-white font-semibold py-3 rounded-lg transition disabled:opacity-60">Submit Inquiry</button>
+        <button type="button" id="wa-direct" class="bg-[#15803D] hover:brightness-110 text-white font-semibold py-3 rounded-lg transition">Send Directly via WhatsApp</button>
+      </div>
+      <p id="form-status" class="text-sm min-h-[1.25rem]" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="bg-ink text-slate-300">
+  <div class="max-w-7xl mx-auto px-4 py-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
+    <div>
+      <p class="text-white font-bold text-base">Sahib Real Estate Advisors</p>
+      <p class="mt-2 text-slate-400">Real estate advisory for Ludhiana and Chandigarh Tricity.</p>
+    </div>
+    <div>
+      <p class="text-white font-semibold mb-3">Quick Links</p>
+      <ul class="space-y-2">
+        <li><a href="#properties" class="hover:text-gold">Properties</a></li>
+        <li><a href="#locations" class="hover:text-gold">Locations</a></li>
+        <li><a href="#tools" class="hover:text-gold">Home Loan Calculator</a></li>
+        <li><a href="#faq" class="hover:text-gold">FAQ</a></li>
+        <li><a href="#contact" class="hover:text-gold">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="text-white font-semibold mb-3">Office</p>
+      <p class="text-slate-400">[YOUR OFFICE ADDRESS, LUDHIANA]</p>
+      <p class="mt-2"><a href="tel:+91XXXXXXXXXX" class="hover:text-gold">+91 [YOUR 10-DIGIT NUMBER]</a></p>
+    </div>
+    <div>
+      <p class="text-white font-semibold mb-3">RERA Registration</p>
+      <p>RERA Punjab: <span class="text-gold">[PENDING / PBRERA-XXXXX]</span></p>
+      <p class="mt-1">RERA Chandigarh: <span class="text-gold">[PENDING / CHD-RERA-XXXXX]</span></p>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 py-6 text-xs text-slate-400 space-y-3">
+      <p><span class="font-semibold text-slate-300">RERA Disclaimer:</span> Project details, images, layouts, sizes and prices shown on this website are indicative and subject to official RERA filings and the approved plans of the respective projects. Please verify the RERA registration number on the official Punjab or Chandigarh RERA portal before making any booking or payment. Nothing on this website is an offer or a guarantee of returns.</p>
+      <div class="flex flex-wrap justify-between gap-3 items-center">
+        <p>&copy; <span id="year"></span> Sahib Real Estate Advisors. All rights reserved.</p>
+        <button id="privacy-open" class="underline hover:text-gold">Privacy Policy</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ PRIVACY MODAL ============ -->
+<div id="privacy-modal" class="hidden fixed inset-0 z-[60] bg-ink/70 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="privacy-title">
+  <div class="bg-white text-ink rounded-2xl max-w-lg w-full max-h-[85vh] overflow-y-auto p-6 shadow-2xl">
+    <div class="flex items-center justify-between mb-4">
+      <h2 id="privacy-title" class="text-xl font-bold">Privacy Policy</h2>
+      <button id="privacy-close" class="p-2 rounded-lg hover:bg-slate-100" aria-label="Close">&times;</button>
+    </div>
+    <div class="text-sm text-slate-700 space-y-3 leading-relaxed">
+      <p>We collect your name, phone number and enquiry details only when you submit a form or message us on WhatsApp.</p>
+      <p>We use these details to respond to your enquiry, arrange site visits and share brochures. We do not sell your personal information.</p>
+      <p>Your details may be shared only with the builder or project team for the property you asked about, and only for that purpose.</p>
+      <p>To correct or delete your details, contact us at <a href="tel:+91XXXXXXXXXX" class="text-amber-700 font-semibold">+91 [YOUR 10-DIGIT NUMBER]</a>.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MOBILE STICKY CONVERSION BAR ============ -->
+<div class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white border-t border-slate-200 shadow-[0_-4px_12px_rgba(0,0,0,0.08)] grid grid-cols-2 gap-2 p-2">
+  <a href="tel:+91XXXXXXXXXX" class="flex items-center justify-center bg-ink text-white font-semibold text-sm py-3 rounded-lg">Call Now</a>
+  <a href="#" data-wa-general class="flex items-center justify-center bg-[#15803D] text-white font-semibold text-sm py-3 rounded-lg">Chat on WhatsApp</a>
+</div>
+
+<script>
+  // ---------- Helpers ----------
+  const waUrl = (msg) => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+
+  // ---------- Sample listings ----------
+  const PROPERTIES = [
+    { id: 'ldh-1', title: 'Luxury 3 & 4 BHK Floors', city: 'Ludhiana', type: 'Residential',
+      place: 'South City / Canal Road', price: 145, priceLabel: '\u20B91.45 Cr onwards', size: '2,200 \u2013 3,000 sq. ft.',
+      rera: 'PENDING', img: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=75' },
+    { id: 'ldh-2', title: 'SCO & Retail Showrooms', city: 'Ludhiana', type: 'Commercial',
+      place: 'Dugri / Pakhowal Road', price: 180, priceLabel: '\u20B91.80 Cr onwards', size: '350 \u2013 1,200 sq. ft.',
+      rera: 'PENDING', img: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=75' },
+    { id: 'ldh-3', title: 'Residential Plots (200\u2013500 Sq. Yds)', city: 'Ludhiana', type: 'Plots',
+      place: 'Ludhiana Smart City Corridor', price: 85, priceLabel: '\u20B985 Lac onwards', size: '200 \u2013 500 sq. yds',
+      rera: 'PENDING', img: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=75' },
+    { id: 'chd-1', title: 'Independent Builder Floors', city: 'Chandigarh Tricity', type: 'Residential',
+      place: 'New Chandigarh (Mullanpur)', price: 135, priceLabel: '\u20B91.35 Cr onwards', size: '1,800 \u2013 2,400 sq. ft.',
+      rera: 'PENDING', img: 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=75' },
+    { id: 'chd-2', title: 'High-Street Commercial / Office Space', city: 'Chandigarh Tricity', type: 'Commercial',
+      place: 'Zirakpur / Airport Road', price: 95, priceLabel: '\u20B995 Lac onwards', size: '500 \u2013 1,800 sq. ft.',
+      rera: 'PENDING', img: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=75' },
+    { id: 'chd-3', title: 'Premium Apartments & Penthouses', city: 'Chandigarh Tricity', type: 'Residential',
+      place: 'Mohali / Chandigarh Border', price: 160, priceLabel: '\u20B91.60 Cr onwards', size: '1,450 \u2013 2,600 sq. ft.',
+      rera: 'PENDING', img: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=75' }
+  ];
+
+  // ---------- Mobile menu ----------
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  menuBtn.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('hidden') === false;
+    menuBtn.setAttribute('aria-expanded', String(open));
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mobileMenu.classList.add('hidden');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }));
+
+  // ---------- General WhatsApp links ----------
+  document.querySelectorAll('[data-wa-general]').forEach(a => {
+    a.href = waUrl(WA_GREETING);
+    a.target = '_blank';
+    a.rel = 'noopener';
+  });
+
+  // ---------- Filters ----------
+  const fLocation = document.getElementById('f-location');
+  const fType = document.getElementById('f-type');
+  const fBudget = document.getElementById('f-budget');
+  const grid = document.getElementById('property-grid');
+  const countEl = document.getElementById('result-count');
+  const emptyEl = document.getElementById('empty-state');
+
+  const budgetOK = (price, b) =>
+    b === 'any' ||
+    (b === 'under100' && price < 100) ||
+    (b === '100-150' && price >= 100 && price <= 150) ||
+    (b === 'over150' && price > 150);
+
+  function cardHTML(p) {
+    const brochureMsg = `Hi, please share the brochure for "${p.title}" at ${p.place} (${p.city}).`;
+    return `
+    <article class="group bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col">
+      <div class="relative h-48 bg-slate-200 overflow-hidden">
+        <img src="${p.img}" alt="${p.title} in ${p.place}" loading="lazy"
+             class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+             onerror="this.style.display='none'">
+        <span class="absolute top-3 left-3 bg-ink/90 text-white text-xs font-semibold px-2.5 py-1 rounded-full">${p.city}</span>
+        <span class="absolute top-3 right-3 bg-white text-ink text-[11px] font-semibold px-2 py-1 rounded-full">${p.type}</span>
+      </div>
+      <div class="p-5 flex flex-col flex-1">
+        <h3 class="font-semibold text-lg leading-snug">${p.title}</h3>
+        <p class="text-sm text-slate-500 mt-1">${p.place}</p>
+        <div class="mt-4 flex items-end justify-between gap-3">
+          <div>
+            <p class="text-[11px] uppercase tracking-wide text-slate-500">Price</p>
+            <p class="text-lg font-bold text-amber-700">${p.priceLabel}</p>
+          </div>
+          <div class="text-right">
+            <p class="text-[11px] uppercase tracking-wide text-slate-500">Size</p>
+            <p class="text-sm font-semibold">${p.size}</p>
+          </div>
+        </div>
+        <div class="mt-4">
+          <span class="inline-block text-[11px] font-semibold px-2 py-1 rounded bg-amber-50 text-amber-800 border border-amber-200">RERA: ${p.rera}</span>
+        </div>
+        <div class="mt-auto pt-5 grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="${waUrl(brochureMsg)}" target="_blank" rel="noopener"
+             class="bg-[#15803D] hover:brightness-110 text-white text-sm font-semibold py-2.5 rounded-lg text-center transition">Get Brochure on WhatsApp</a>
+          <button type="button" data-visit="${p.id}"
+             class="border-2 border-ink hover:bg-ink hover:text-white text-ink text-sm font-semibold py-2.5 rounded-lg transition">Book Site Visit</button>
+        </div>
+      </div>
+    </article>`;
+  }
+
+  function applyFilters() {
+    const loc = fLocation.value, type = fType.value, budget = fBudget.value;
+    const list = PROPERTIES.filter(p =>
+      (loc === 'all' || p.city === loc) &&
+      (type === 'all' || p.type === type) &&
+      budgetOK(p.price, budget)
+    );
+    grid.innerHTML = list.map(cardHTML).join('');
+    countEl.textContent = `${list.length} ${list.length === 1 ? 'listing' : 'listings'} found`;
+    emptyEl.classList.toggle('hidden', list.length > 0);
+  }
+
+  function resetFilters() {
+    fLocation.value = 'all'; fType.value = 'all'; fBudget.value = 'any';
+    applyFilters();
+  }
+
+  document.getElementById('filter-bar').addEventListener('submit', e => {
+    e.preventDefault();
+    applyFilters();
+    document.getElementById('properties').scrollIntoView({ behavior: 'smooth' });
+  });
+  [fLocation, fType, fBudget].forEach(el => el.addEventListener('change', applyFilters));
+  document.getElementById('reset-filters').addEventListener('click', resetFilters);
+  document.getElementById('empty-reset').addEventListener('click', resetFilters);
+
+  document.querySelectorAll('.loc-btn').forEach(btn => btn.addEventListener('click', () => {
+    fLocation.value = btn.dataset.loc;
+    applyFilters();
+    document.getElementById('properties').scrollIntoView({ behavior: 'smooth' });
+  }));
+
+  // ---------- Book Site Visit: scroll to form and preselect property ----------
+  const fProperty = document.getElementById('f-property');
+  PROPERTIES.forEach(p => {
+    const opt = document.createElement('option');
+    opt.value = p.id;
+    opt.textContent = `${p.title} \u2013 ${p.place}`;
+    fProperty.appendChild(opt);
+  });
+
+  grid.addEventListener('click', e => {
+    const btn = e.target.closest('[data-visit]');
+    if (!btn) return;
+    fProperty.value = btn.dataset.visit;
+    document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    setTimeout(() => form.elements.name.focus({ preventScroll: true }), 600);
+  });
+
+  // ---------- EMI calculator ----------
+  const emi = { price: 'emi-price', down: 'emi-down', rate: 'emi-rate', tenure: 'emi-tenure' };
+  const fmtINR = n => '\u20B9' + Math.round(n).toLocaleString('en-IN');
+  function updateEMI() {
+    const price = +document.getElementById(emi.price).value;   // in lakh
+    const down = +document.getElementById(emi.down).value;     // %
+    const rate = +document.getElementById(emi.rate).value;     // % p.a.
+    const years = +document.getElementById(emi.tenure).value;
+    const loan = price * 100000 * (1 - down / 100);
+    const r = rate / 12 / 100, n = years * 12;
+    const monthly = r === 0 ? loan / n : loan * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
+    document.getElementById('out-price').textContent = (price / 100).toFixed(2) + ' Cr';
+    document.getElementById('out-down').textContent = down + '%';
+    document.getElementById('out-rate').textContent = rate.toFixed(1) + '%';
+    document.getElementById('out-tenure').textContent = years + ' years';
+    document.getElementById('emi-result').textContent = fmtINR(monthly);
+    document.getElementById('loan-result').textContent = fmtINR(loan);
+  }
+  Object.values(emi).forEach(id => document.getElementById(id).addEventListener('input', updateEMI));
+
+  // ---------- Lead form ----------
+  const form = document.getElementById('lead-form');
+  const statusEl = document.getElementById('form-status');
+  const submitBtn = document.getElementById('submit-btn');
+
+  function showStatus(msg, type) {
+    statusEl.textContent = msg;
+    statusEl.className = 'text-sm min-h-[1.25rem] ' + (type === 'error' ? 'text-red-600' : 'text-green-700');
+  }
+
+  function getLead() {
+    let digits = form.elements.phone.value.replace(/\D/g, '');
+    if (digits.length === 12 && digits.startsWith('91')) digits = digits.slice(2);
+    if (digits.length === 11 && digits.startsWith('0')) digits = digits.slice(1);
+    const sel = form.elements.property;
+    return {
+      name: form.elements.name.value.trim(),
+      phone: digits,
+      city: form.elements.city.value,
+      looking_for: form.elements.looking_for.value,
+      budget: form.elements.budget.value,
+      propertyLabel: sel.selectedIndex >= 0 && sel.value ? sel.options[sel.selectedIndex].text : 'General enquiry'
+    };
+  }
+
+  function validate(d) {
+    if (!d.name) return 'Please enter your name.';
+    if (!/^[6-9]\d{9}$/.test(d.phone)) return 'Please enter a valid 10-digit mobile number.';
+    return '';
+  }
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const d = getLead();
+    const err = validate(d);
+    if (err) return showStatus(err, 'error');
+    if (WEB3FORMS_KEY.startsWith('YOUR_')) {
+      return showStatus('Online form is not connected yet. Please use "Send Directly via WhatsApp".', 'error');
+    }
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending...';
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: `New property enquiry - ${BRAND}`,
+          from_name: BRAND,
+          name: d.name,
+          phone: '+91 ' + d.phone,
+          preferred_city: d.city,
+          looking_for: d.looking_for,
+          budget: d.budget,
+          property_interest: d.propertyLabel
+        })
+      });
+      const json = await res.json();
+      if (!json.success) throw new Error('submit failed');
+      showStatus('Thank you! Our advisor will contact you shortly.', 'success');
+      form.reset();
+      fProperty.value = '';
+    } catch (_) {
+      showStatus('Something went wrong. Please try again or use WhatsApp.', 'error');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Submit Inquiry';
+    }
+  });
+
+  document.getElementById('wa-direct').addEventListener('click', () => {
+    const d = getLead();
+    const err = validate(d);
+    if (err) return showStatus(err, 'error');
+    const msg = [
+      '*New property enquiry*',
+      `Name: ${d.name}`,
+      `Phone: +91 ${d.phone}`,
+      `Preferred city: ${d.city}`,
+      `Looking for: ${d.looking_for}`,
+      `Budget: ${d.budget}`,
+      `Interested in: ${d.propertyLabel}`
+    ].join('\n');
+    window.open(waUrl(msg), '_blank', 'noopener');
+    showStatus('WhatsApp opened with your details.', 'success');
+  });
+
+  // ---------- Privacy modal ----------
+  const modal = document.getElementById('privacy-modal');
+  const openModal = () => modal.classList.remove('hidden');
+  const closeModal = () => modal.classList.add('hidden');
+  document.getElementById('privacy-open').addEventListener('click', openModal);
+  document.getElementById('privacy-close').addEventListener('click', closeModal);
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  // ---------- Init ----------
+  document.getElementById('year').textContent = new Date().getFullYear();
+  applyFilters();
+  updateEMI();
+</script>
+</body>
+</html>
