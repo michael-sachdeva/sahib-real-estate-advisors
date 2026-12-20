@@ -348,8 +348,8 @@
           </select>
         </label>
       </div>
-      <label class="block text-sm font-semibold">Budget
-        <select name="budget" class="form-input">
+      <label class="block text-sm font-semibold"><span id="budget-label">Budget</span>
+        <select name="budget" id="form-budget" class="form-input">
           <option>Under &#8377;1 Cr</option>
           <option>&#8377;1 Cr &ndash; &#8377;1.5 Cr</option>
           <option>Above &#8377;1.5 Cr</option>
@@ -518,6 +518,19 @@
            (b === '100-150' && p.price >= 100 && p.price <= 150) ||
            (b === 'over150' && p.price > 150);
   };
+
+  // Enquiry form: budget options follow "Looking For"
+  const formLookingFor = document.querySelector('#lead-form select[name="looking_for"]');
+  const formBudget = document.getElementById('form-budget');
+  function setFormBudget() {
+    const isRent = ['Rent', 'Lease'].includes(formLookingFor.value);
+    const opts = isRent
+      ? [['Under \u20B925,000 / month'], ['\u20B925,000 \u2013 \u20B950,000 / month'], ['Above \u20B950,000 / month'], ['Not sure yet']]
+      : [['Under \u20B91 Cr'], ['\u20B91 Cr \u2013 \u20B91.5 Cr'], ['Above \u20B91.5 Cr'], ['Not sure yet']];
+    formBudget.innerHTML = opts.map(([t]) => `<option>${t}</option>`).join('');
+    document.getElementById('budget-label').textContent = isRent ? 'Monthly budget' : 'Budget';
+  }
+  formLookingFor.addEventListener('change', setFormBudget);
 
   function setBudgetOptions(isRent) {
     const opts = isRent ? RENT_BUDGETS : SALE_BUDGETS;
@@ -731,6 +744,7 @@
   // ---------- Init ----------
   document.getElementById('year').textContent = new Date().getFullYear();
   setBudgetOptions(false);
+  setFormBudget();
   applyFilters();
   updateEMI();
 </script>
